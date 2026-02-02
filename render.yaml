@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: crabwalk-monitor
+    runtime: node
+    repo: https://github.com/bobkingdom/crabwalk
+    plan: free
+    buildCommand: npm install
+    startCommand: npm run build && npm run start
+    envVars:
+      - key: CLAWDBOT_API_TOKEN
+        sync: false
+      - key: CLAWDBOT_URL
+        value: wss://clawdbot-oog2.onrender.com
+      - key: NODE_ENV
+        value: production
